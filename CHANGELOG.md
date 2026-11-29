@@ -114,6 +114,7 @@ All notable changes are listed here. song2mv is alpha (0.x): see docs/contract.m
   than 1 s off go from 175 to 174, and `check_by_ear` lists 450 lines instead of 449.
 
 ### Changed
+- The README features You’re Fired, Kokko! and One Red Leaf, links to ten more public examples, and notes Blender render times on a 14-inch MacBook Pro.
 - A short, and a 16:9 stretch that stops before the song's end, fade out over their last 0.5 s (`FADE_OUT`), not 0.8 s:
   in one short the longer fade swallowed the last gag. Choose `--to` at least 0.5 s after the last action.
 - `comic.Sfx` sets its letters 0.06 em apart by default (they touched before): in a tight display face a turned
