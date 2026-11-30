@@ -16,33 +16,40 @@ Claude Code or Codex — or a person — can use just the part they need.
 
 ## Music video examples
 
-These two videos use Suno songs and song2mv’s beat and lyric timing.
+These videos use song2mv for beat and lyric timing. The two featured songs were made with Suno.
 
 | 2D · You’re Fired, Kokko! | 3D · One Red Leaf |
 | --- | --- |
 | [![You’re Fired, Kokko!, 2D music video](https://img.youtube.com/vi/1pokLpJYI18/hqdefault.jpg)](https://www.youtube.com/watch?v=1pokLpJYI18) | [![One Red Leaf, 3D music video](https://img.youtube.com/vi/FR5W5QRDxE4/hqdefault.jpg)](https://www.youtube.com/watch?v=FR5W5QRDxE4) |
 | A code-drawn cartoon about a rooster who loses his job and takes one on Mars. | A Blender animation about a dog on a rainy walk home. |
+| song2mv 0.3.0 · Remotion 4.0.540 · Opus | song2mv 0.3.0 · Blender 5.3.0 (Cycles) · Remotion 4.0.540 · Opus |
 
 **3D render time.** Rendering a full 3D video in Blender can take a very long time on a 14-inch MacBook Pro.
 Render time depends on the scene, resolution, and render settings.
 
-### More examples
+### Other examples
 
-- [Fat Cat — All This Meowney?](https://www.youtube.com/watch?v=kWllmRfA6Mc)
-- [Friends by Appointment Only](https://www.youtube.com/watch?v=mzajcNDu3_Y)
-- [My Treasure](https://www.youtube.com/watch?v=FWojTxeMS7I)
-- [Small Ants, Big Plans](https://www.youtube.com/watch?v=odjPG-rXWD4)
-- [One Little Pair of Shoes (Korean version)](https://www.youtube.com/watch?v=np-w6gf9HmE)
-- [One Little Pair of Shoes (English version)](https://www.youtube.com/watch?v=nlxFbtB2TRw)
-- [Carry the Light](https://www.youtube.com/watch?v=cGtjcGVv8XQ) (4:48, [Short](https://youtube.com/shorts/ioBdb2K5TgA)) · a child’s crayon drawing of a launch tower that becomes real, in watercolour from the `paint` pack.
-- [Till Money Means Nothing](https://www.youtube.com/watch?v=fSlrXXQt0Ik) (4:55, [Short](https://youtube.com/shorts/dFQFAQ37S4w)) · a launch broadcast that ends on Mars, inked with the `toon` pack.
-- [Cheonmanix — Ten Million Won a Week](https://www.youtube.com/watch?v=Ox_wXb2C71Q)
-- [Roar, Rumble, Excavator](https://www.youtube.com/watch?v=VukxtLT0QRI)
+| Video | Rendering stack | Coding model |
+| --- | --- | --- |
+| [Fat Cat — All This Meowney?](https://www.youtube.com/watch?v=kWllmRfA6Mc) | song2mv 0.3.0 · Remotion 4.0.540 | Opus 5.5 for scene code |
+| [Friends by Appointment Only](https://www.youtube.com/watch?v=mzajcNDu3_Y) | song2mv 0.3.0 · Blender 5.3.0 | — |
+| [Wake Up, Sun!](https://www.youtube.com/watch?v=5n_9bhYi25w) | song2mv 0.3.0 · Blender · Remotion 4.0.540 | — |
+| [My Treasure](https://www.youtube.com/watch?v=FWojTxeMS7I) | song2mv 0.3.0 · Remotion 4.0.540 | Opus 5.5 |
+| [Small Ants, Big Plans](https://www.youtube.com/watch?v=odjPG-rXWD4) | song2mv 0.3.0 · Remotion 4.0.540 | — |
+| [One Little Pair of Shoes (Korean version)](https://www.youtube.com/watch?v=np-w6gf9HmE) | song2mv 0.1.0 · Remotion 4.0.537 | Claude Code · Opus 5.5 at max effort |
+| [One Little Pair of Shoes (English version)](https://www.youtube.com/watch?v=nlxFbtB2TRw) | song2mv 0.1.0 · Remotion 4.0.537 | Claude Code · Opus 5.5 at max effort |
+| [Carry the Light](https://www.youtube.com/watch?v=cGtjcGVv8XQ) (4:48, [Short](https://youtube.com/shorts/ioBdb2K5TgA)) | song2mv 0.1.0 · Remotion 4.0.537 · `paint` style pack | Claude Code · Opus 5.5 at max effort |
+| [Till Money Means Nothing](https://www.youtube.com/watch?v=fSlrXXQt0Ik) (4:55, [Short](https://youtube.com/shorts/dFQFAQ37S4w)) | song2mv 0.1.0 · Remotion 4.0.537 · `toon` style pack | Claude Code · Opus 5.5 at max effort |
+| [Cheonmanix — Ten Million Won a Week](https://www.youtube.com/watch?v=Ox_wXb2C71Q) | Default song2mv lyric video template | — |
+| [Roar, Rumble, Excavator](https://www.youtube.com/watch?v=VukxtLT0QRI) | song2mv 0.3.0 · Remotion 4.0.540 | — |
 
-**Carry the Light and Till Money Means Nothing** were made with Claude Code using **Opus 5.5 at max effort**.
-Results can vary with the model, effort setting, and instructions.
+The studio’s Remotion setup used macOS on Apple silicon, Node.js 24.22.1, and React 19.3.1.
+Model versions and effort settings are listed where recorded. Results vary with the model, effort, and instructions.
 
-**How they were made:** one Claude Code session split the work among agents, as
+Carry the Light follows a child’s crayon drawing of a launch tower that becomes real. Till Money Means Nothing
+follows a launch broadcast that ends on Mars.
+
+**How the two space videos were made:** one Claude Code session split the work among agents, as
 [step 4 of the skill](https://github.com/yongjip/song2mv/blob/main/.claude/skills/song2mv/SKILL.md#4-build-scenes)
 describes: five drew the shared pieces, then seven built the sections, in about two hours for both songs. One of these
 videos is about 12,000 lines of drawing code, where a single agent wrote 750–1,200 in our trial videos: expect a
