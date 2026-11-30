@@ -114,6 +114,8 @@ All notable changes are listed here. song2mv is alpha (0.x): see docs/contract.m
   than 1 s off go from 175 to 174, and `check_by_ear` lists 450 lines instead of 449.
 
 ### Changed
+- The README adds confirmed model and reasoning effort for five music video examples. The delivery guide records
+  model and effort, render environment and elapsed time, and output specs for future videos.
 - The README features You’re Fired, Kokko! and One Red Leaf and lists eleven other public videos with recorded render
   tools and coding models. It also notes Blender render times on a 14-inch MacBook Pro.
 - A short, and a 16:9 stretch that stops before the song's end, fade out over their last 0.5 s (`FADE_OUT`), not 0.8 s:

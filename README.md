@@ -32,16 +32,16 @@ Render time depends on the scene, resolution, and render settings.
 | Video | Rendering stack | Coding model |
 | --- | --- | --- |
 | [Fat Cat — All This Meowney?](https://www.youtube.com/watch?v=kWllmRfA6Mc) | song2mv 0.3.0 · Remotion 4.0.540 | Opus 5.5 for scene code |
-| [Friends by Appointment Only](https://www.youtube.com/watch?v=mzajcNDu3_Y) | song2mv 0.3.0 · Blender 5.3.0 | — |
-| [Wake Up, Sun!](https://www.youtube.com/watch?v=5n_9bhYi25w) | song2mv 0.3.0 · Blender · Remotion 4.0.540 | — |
+| [Friends by Appointment Only](https://www.youtube.com/watch?v=mzajcNDu3_Y) | song2mv 0.3.0 · Blender 5.3.0 | Opus 5.5 at max effort |
+| [Wake Up, Sun!](https://www.youtube.com/watch?v=5n_9bhYi25w) | song2mv 0.3.0 · Blender · Remotion 4.0.540 | Opus 5.5 at max effort |
 | [My Treasure](https://www.youtube.com/watch?v=FWojTxeMS7I) | song2mv 0.3.0 · Remotion 4.0.540 | Opus 5.5 |
-| [Small Ants, Big Plans](https://www.youtube.com/watch?v=odjPG-rXWD4) | song2mv 0.3.0 · Remotion 4.0.540 | — |
+| [Small Ants, Big Plans](https://www.youtube.com/watch?v=odjPG-rXWD4) | song2mv 0.3.0 · Remotion 4.0.540 | Opus 5.5 at max effort |
 | [One Little Pair of Shoes (Korean version)](https://www.youtube.com/watch?v=np-w6gf9HmE) | song2mv 0.1.0 · Remotion 4.0.537 | Claude Code · Opus 5.5 at max effort |
 | [One Little Pair of Shoes (English version)](https://www.youtube.com/watch?v=nlxFbtB2TRw) | song2mv 0.1.0 · Remotion 4.0.537 | Claude Code · Opus 5.5 at max effort |
 | [Carry the Light](https://www.youtube.com/watch?v=cGtjcGVv8XQ) (4:48, [Short](https://youtube.com/shorts/ioBdb2K5TgA)) | song2mv 0.1.0 · Remotion 4.0.537 · `paint` style pack | Claude Code · Opus 5.5 at max effort |
 | [Till Money Means Nothing](https://www.youtube.com/watch?v=fSlrXXQt0Ik) (4:55, [Short](https://youtube.com/shorts/dFQFAQ37S4w)) | song2mv 0.1.0 · Remotion 4.0.537 · `toon` style pack | Claude Code · Opus 5.5 at max effort |
-| [Cheonmanix — Ten Million Won a Week](https://www.youtube.com/watch?v=Ox_wXb2C71Q) | Default song2mv lyric video template | — |
-| [Roar, Rumble, Excavator](https://www.youtube.com/watch?v=VukxtLT0QRI) | song2mv 0.3.0 · Remotion 4.0.540 | — |
+| [Cheonmanix — Ten Million Won a Week](https://www.youtube.com/watch?v=Ox_wXb2C71Q) | Default song2mv lyric video template | Opus 5.5 at max effort |
+| [Roar, Rumble, Excavator](https://www.youtube.com/watch?v=VukxtLT0QRI) | song2mv 0.3.0 · Remotion 4.0.540 | GPT-6.2 Sol at max effort |
 
 The studio’s Remotion setup used macOS on Apple silicon, Node.js 24.22.1, and React 19.3.1.
 Model versions and effort settings are listed where recorded. Results vary with the model, effort, and instructions.

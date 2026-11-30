@@ -603,6 +603,8 @@ not done — make it funnier, stranger, more specific to this song.
 
 ## 4. Build scenes
 
+Record the model and effort for each production role in the [delivery notes](#7-deliver) as you assign work.
+
 ```bash
 song2mv render <work>/mv.json --template <work>/video --still 1      # first use copies the template there
 ```
@@ -1041,6 +1043,8 @@ node render.mjs ../mv.json --composition Contact --props hero.json --name hero  
 
 ## 5. Render and check
 
+Measure the final render’s elapsed time as it runs and save it in the [delivery notes](#7-deliver).
+
 Iterate on drafts:
 
 ```bash
@@ -1251,6 +1255,16 @@ between shots that look different.
 
 Full render(s), short(s), `song.srt` / `song.lrc`, a short list of what was hand-fixed (manual timing values, goals
 changed and why) and the spots nobody has heard yet, each with its clip. Nothing from the work folder gets committed.
+
+Keep three lines of production notes in the work folder for each finished video.
+
+- **Models** — record the model names and the actual reasoning effort settings. Name the roles if planning, scene
+  work, and review used different models.
+- **Render** — record the machine or chip, OS, song2mv and renderer versions, and measured wall-clock render time.
+  Label the render stages if you measured them separately.
+- **Output** — record the duration, resolution, and frame rate of the delivered video.
+
+Mark missing values as unknown. Include the three lines in the delivery summary so they can be reused in a showcase.
 
 For uploading, ask where the user will post it:
 - a platform with a size limit gets `song2mv render <work>/mv.json --template <work>/video --max-mb N`, which encodes the
