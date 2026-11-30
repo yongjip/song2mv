@@ -2,7 +2,7 @@
 
 All notable changes are listed here. song2mv is alpha (0.x): see docs/contract.md for what changes may break.
 
-## Unreleased
+## 0.4.0 — 2026-11-30
 
 ### Added
 - The skill: understated songs and energetic ones are made differently, a rule a user set after a 3D video's emotion
