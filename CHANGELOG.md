@@ -2,6 +2,26 @@
 
 All notable changes are listed here. song2mv is alpha (0.x): see docs/contract.md for what changes may break.
 
+## Unreleased
+
+### Added
+- The skill, from a second 3D video (87 cuts, Blender): in 3D, fix the structure before the style, a rule its user
+  made for every 3D video. A floor plan of each place that never moves (the story's magic shows through light, props
+  and the camera), one layout file for every cut's camera, marks, props and doors that section scripts only read,
+  and a grey layout animatic with automatic checks (camera inside the set, no outside seen through a wall or past the
+  set's edge, furniture resting, state carried across cuts and seams, bodies against the set along their paths),
+  approved before acting, style and the final engine. Its first full draft (9.3 GPU hours) had moved the walls with
+  the story's rule and left 87 cuts to six builders placing their own cameras: the user found the house changing
+  size, and an audit nine more mismatches. Also from that video: long 3D renders in chunks of about 300 frames,
+  encoded, counted and their PNGs deleted (a 1080p song's PNGs took about 24 GB, with 6 GB free), one GPU render at
+  a time (beside a final, two still renders crashed the Mac), light calibrated in the final engine, Blender's
+  start-up cube, Blender 5's channelbags, EEVEE's shadow pool and subdivision costs; actions in the order that causes
+  them and as simple as the line allows; an ending whose sleeping guests read as angry; seated characters that need
+  idle motion. The review and section briefs and AGENTS.md say the same in short.
+- The skill's upload notes: no caption track of the lines the picture already shows. A subtitle track of the burned-in
+  lyrics shows them twice for viewers with captions on, so don't upload `song.srt` with the video, and delete the
+  automatic captions YouTube makes (they cannot be brought back), with the Studio path as of December 2026.
+
 ## 0.4.0 — 2026-11-30
 
 ### Added

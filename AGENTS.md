@@ -70,7 +70,10 @@ their verdict on the hero's design sheet and the storyboard before builders star
    dull story, none of which the user had seen before the build. Play the storyboard at the song's speed, and let
    every change of who holds what, where they are and what they wear happen in sight: in a 3D video the user
    approved the storyboard as a sheet and found three such jumps only in its draft, after about 7 GPU hours of
-   rendering. The scene kit in
+   rendering. In 3D, fix the structure in the 3D program before the style: a floor plan of each place that never
+   moves, one layout file for every cut's camera, marks and props, and a grey animatic of it with automatic checks,
+   approved before acting, light and materials; in one video six builders placing their own cameras changed the
+   house's size between shots. The scene kit in
    `DIR/src/kit/` (people, places, sky, objects, effects; style packs such as `paper` that put any object in another
    art style) is optional: reuse what fits the concept, change it in DIR, draw the rest. See it with
    `node render.mjs src/sample-song.json --composition Kit-Gallery` in DIR. When the video is done, offer the user

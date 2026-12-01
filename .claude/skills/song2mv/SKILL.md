@@ -450,6 +450,42 @@ it with `--draft` and send it with the beat sheet. Where frames are slow to make
 approved on a cheap preview of the whole song before any long render: in that video the storyboard's stills rendered
 in about 8 minutes, the first full draft took about 7 GPU hours, and the final render was planned at 20–25 more.
 
+**In 3D, fix the structure before the style.** In a second 3D video, of 87 cuts, the story's rule was that a room is
+only as big as its light, and its walls moved with the rule, twelve times in the song, three of them with the light
+that moved them off screen. The storyboard had a frame per beat, 42, so six section builders placed the other
+cameras and characters on their own and cut away walls their camera would not see. On the first full draft (9.3 GPU
+hours) the user found the house changing size, and a high shot inside the front door that showed the room as a box
+floating over the snow; a size audit then found nine mismatches the rule did not explain: cameras outside the walls,
+a kitchen, a piano and a tree a metre off the walls, a string of lanterns that did not reach them. The user asked to
+keep the house one size and show the rule with light, and then made it the rule for every 3D video: lay the story out
+in the 3D program first, style it after. After the story and storyboard are approved:
+
+1. **The set.** A floor plan of each place, seen from above with a metre scale, approved by the user: walls, doors,
+   windows and furniture where they stay for the whole song, a door or window the same size and place from inside
+   and out. The story's magic shows through light, props and the camera; the set does not move.
+2. **One layout file** for every cut: the camera (place, lens, move), each character's mark and facing, the props and
+   the doors' states. Section scripts only read it; a change goes into that file. Keep what people write (marks,
+   cameras) apart from what a tool samples from the built scene (where everything really ends up), and stamp each
+   sampled record with a hash of its source, so a stale one shows. Agents that edit the file at once take a lock.
+   That video moved its story from a flat to a detached house partway through, and every script's cameras and
+   marks had to be found and placed again: with one file, that change is the set and the file.
+3. **A grey layout animatic** of the whole song, under the song and its captions, with automatic checks, approved by
+   the user before any acting or style (step 4, "Frames rendered elsewhere", has the checks).
+4. **Acting** on that layout, then **style** (materials, light, effects), a test section in the final engine, and
+   then the whole song in it.
+
+After this pass the user's notes on the final were about acting, story and light, and one about characters walking
+through a fence, which the checks had not looked for; none about the set or the cameras.
+
+**Things happen in the order that causes them, as simply as the line allows.** In the same video the user caught a
+door opened before its locks were undone, then asked why the host handed a chair out to the visitors at all: telling
+them through a window that there was a chair, a finger raised and a point back inside, was enough, and it replaced
+the chair, its trip outside and a scene of locking up again. Its quiet ending first had the guests fall asleep at the
+table; the user read their closed eyes as angry and asked why they were not playing together, and an ending where they
+stay awake and play softly replaced it. Characters left seated and still through a long stretch, while others acted,
+looked stuck to the user: a sway, a breath and a laugh for each took the measured motion of that shot's frames from
+0.03 to 0.24 (median).
+
 Make each concept concrete enough to picture: one rough still each, shown side by side with your pick and the reason
 in one line. Copy the template now (step 4's first command), draw each concept as a component of `T` in
 `<work>/video/src/scenes/concepts/`, export it by name from `src/scenes/concepts/index.ts`, and render them all at one
@@ -749,6 +785,58 @@ Lettering
 goes over it as in any scene, clear of the frames' cuts; a `linesDrawnByScene` that returns no line leaves every line
 to the captions, and a short shows the 16:9 picture in its band. The frames, the video and the scripts that render
 them stay in the work folder.
+
+The grey layout animatic (step 3, "In 3D, fix the structure before the style") runs the section scripts unchanged
+from a startup file that greys each scene before it renders: one flat clay material on the set, but anything that
+gives light (windows' glow, lamps, flames) and anything see-through keeps its own, and so do the characters, so each
+is recognisable; subdivision capped at level 1, no volumes, blur or depth of field, the cheapest engine (in that
+video EEVEE at 640×360 and 4 samples, 0.2–1.3 s a frame). The same startup file checks, at every shot's first and
+last frame and every 10 frames between:
+
+- the camera: inside the set, never in a wall, under a floor, off the set or inside an object;
+- a grid of rays through the frame (32 × 18): indoors, a ray that leaves the room leaves through a window or a door's
+  opening, never through a wall, the floor or the ceiling; anywhere, a ray going down that hits nothing sees past the
+  set's edge; large near-black areas of the grey frames are holes;
+- furniture and props resting on what is under them, not floating or sunk;
+- each shot's state at its first and last frame (where every character is, the doors, the props, each light's
+  level), compared between consecutive shots and across the builders' seams, and against the continuity table; a jump
+  the story means (time passes between two shots) is marked on the later shot with its reason, and honoured for
+  characters and doors, never for furniture or props;
+- each character, and what it carries, against the set along its whole path: that video's checks did not do this,
+  and the user found a procession walking through a fence in the final.
+
+The first whole-song run reported 208 rows, about half of them the checker's own false alarms (a street camera far
+out read as off the set, a glow read as floating); one round of six fixers, five for the scripts and one for the
+checker, left 6 rows and 9 intended jumps, and the user approved the flow. Fix the checker's false alarms first, or
+fixers chase them. In Blender, render each cut with its own render call, or bind its camera with a timeline marker: a
+frame handler that switches the scene's camera does not change the camera of an animation render, and the first grey
+run drew a whole 74 s part through its first shot's camera.
+
+**Long 3D renders.** A whole song is thousands of frames (7,435 for 4 minutes at 30 fps); at 1080p their PNGs take
+about 24 GB, and that Mac had 6 GB free. Render in chunks of about 300 frames, one engine run each: encode the chunk at
+a constant 30 fps (CRF 12), check its frame count, then delete its PNGs. A stopped run resumes at its chunk, a chunk
+older than its script says so, and the last step joins the chunks in order and encodes them once as above, checking
+the count again. When notes change some frames, render those frames again into the chunks they fall in; where old and
+new frames meet inside a shot, compare the change across the join with the change between neighbouring frames (in
+that video 0.3–2.2 against 1.5–3.9): a larger one shows as a jump. That video's final, Cycles at 1920×1080 with 48
+samples and denoising on one Mac's GPU, took about 22 hours (about 12 s an indoor frame, 7 s outside), and its rounds
+of notes about 16 more.
+
+- **One GPU render at a time.** Two Cycles still renders beside a final Cycles render on that Mac's GPU slowed its
+  frame from 14 s to 2–4 minutes and then crashed the Mac (a kernel panic); every run of the 3D program takes the
+  same lock, short checks included, and nothing else renders beside a final.
+- **Light in the final engine.** Lights set up in EEVEE came out 1–1.5 stops brighter in Cycles, with the night's
+  contrast gone. Calibrate on stills of the test section in the final engine and keep the calibration in one place:
+  copies of it in several scripts get applied twice.
+- **An object hidden from the camera still casts shadows.** A head hidden for an insert shot blocked the fill light by
+  the lens and left the arm in it black; shadow linking that lets that light through the head fixed it.
+- **Blender.** Its start-up scene has a 2 m cube, even with factory settings: a build that does not delete it hides
+  it in the set, and one test section lost a hero's waist, a face and the light under a door behind it through three
+  rounds of fixes. Blender 5 has no `Action.fcurves`: reach an action's curves through its channelbag
+  (`anim_utils.action_get_channelbag_for_slot`). EEVEE's "Shadow buffer full" warning, with many lamps, went with
+  `shadow_pool_size` 1024 MB and `shadow_resolution_scale` 0.5, and an outdoor frame fell from 12.8 s to about 7 s.
+  Characters at subdivision level 2 were millions of triangles each: Simplify capped at level 1 for the wide outdoor
+  shots took a frame with seven of them from 16 s to 5 s, with no visible difference.
 
 ### The scene kit
 
@@ -1275,7 +1363,7 @@ For uploading, ask where the user will post it:
 A finished render is already capped at 8 Mbit/s, about 60 MB a minute at most; pass `--max-mb` when the limit is
 lower than that.
 
-For YouTube, three things the upload kit should say:
+For YouTube, four things the upload kit should say:
 - **Everything printed in the picture is final.** A typo, a name or a title in a title card can only change by a new
   upload: check them with the user before the final render (step 3).
 - **The end screen.** Its default covers the last 20 seconds. Where a punchline or the closing title falls in them,
@@ -1284,6 +1372,16 @@ For YouTube, three things the upload kit should say:
   under them.
 - **Shorts link the full video** through "Related video", which viewers can tap. A short set as made for kids cannot
   have one, and links in a short's description cannot be tapped: put the full video's URL there anyway.
+- **No caption track of the lines the picture already shows.** The template draws the lyrics into the video; a
+  subtitle track of the same lines puts them on screen twice, for viewers who turn captions on, those whose
+  accessibility settings keep them on, and the muted previews of a phone's home feed. One user had every such track
+  taken down. Don't upload `song.srt` with the video, and once YouTube has processed it (this can take hours),
+  delete the automatic captions it made: with no track of yours, they are what captions show. An automatic track
+  cannot be brought back once deleted. In YouTube Studio (December 2026): the video, Languages, then the video's
+  language at the top of the table opens its dialog; on the automatic subtitles' row, the ⋮ menu, Delete, then
+  Update to save. Not "Edit subtitles": it turns the automatic track into a manual one. A video whose language is not
+  set shows only "Set language" there, so set it first. The watch page's caption tracks show what is left (`kind:
+  asr` is an automatic one). Subtitles in another language are the user's call.
 
 **Give back what other songs can use.** Look over what you drew for the video. Some pieces are generic, not tied to
 this song: an object, a pose, a place, a style pack. Offer those to the user as a pull request to song2mv, following

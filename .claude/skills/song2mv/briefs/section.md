@@ -58,7 +58,9 @@ file is merged into `<work>/video/` at the end. Read first, in this order:
   they are, the time of day. A cap on a head in one shot and in a hand the next, with nothing between, is the first
   thing a viewer catches. A change the table lists in your stretch (a catch, a coat taken off, a walk indoors)
   happens inside a shot, framed to be seen, or on the cut that makes it, never between shots: in one video a leaf rose
-  to the hero's paws behind his legs, about 25 px wide, and the user saw it simply appear there.
+  to the hero's paws behind his legs, about 25 px wide, and the user saw it simply appear there. In 3D, the
+  cameras, marks, props and door states come from the song's one layout file: read them from it and change them
+  there, never in your script, and leave the set as its floor plan has it.
 - **Who is in front.** Where figures touch, the one in front is drawn later: in a hug or a carry, the smaller figure
   goes between the other's back and front layers, never under a whole figure, whose arm then lies across its face.
 - TODO: what is special about this song, such as "the tempo drifts: time motion by line and word times, not

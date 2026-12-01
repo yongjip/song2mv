@@ -40,7 +40,8 @@ watching?
    - A character who doesn't look their age: a toddler drawn like a school child.
 2. **Framing.** A face cut by the frame's edge (at the eyes is the worst) or behind a prop; a face or the line's
    prop under the captions; an empty or dull frame (half of it floor or sky), a subject too small to read, an awkward
-   crop; the backdrop's edge in the frame as a pull-back widens; seams and odd colour patches; a character's lines much heavier than the props' beside it in a close-up.
+   crop; the backdrop's edge in the frame as a pull-back widens; in 3D, the outside seen through a wall or a floor, a
+   set that changes size between shots, furniture off the floor or the wall, a body or a prop through the set; seams and odd colour patches; a character's lines much heavier than the props' beside it in a close-up.
 3. **Continuity.**
    - A prop that appears or vanishes inside a shot (a toy, a bag, shoes), or moves by itself: a stamp that flies with
      no hand on it, a knot that ties itself, a lid that shuts while nobody touches it.
@@ -56,12 +57,14 @@ watching?
    flicker.
 5. **Story.** The picture `lyrics-map.md` promises, on its key word: missing, late, small or off screen; a scene that
    does not play out (no cause and reaction); an expression against the line or the character (a kind character
-   frowning); a joke that is only in the sound, nowhere in the picture.
+   frowning); a joke that is only in the sound, nowhere in the picture; an action before its cause (a door opens
+   before anyone unlocks it), or business longer than the line needs (a prop carried out where a gesture would do).
 6. **Appeal.** Where would a viewer get bored or look away? A key moment that lands small: the title line, the
    confrontation, the payoff, a short's hook or ending each wants the closest framing and the biggest type. A
    character less cute than on its design sheet; a shot held more than about 2 s with nothing happening, or cut too
    fast to read; a beat with no reaction, or a mild one; a gag that doesn't land; a dark, grey or muddy picture, or a
-   wash that changes the hero's colour; the same framing again, in 9:16 too. Name the moment and say what would fix
+   wash that changes the hero's colour; the same framing again, in 9:16 too; characters left sitting still while
+   others act, and closed eyes that read as angry. Name the moment and say what would fix
    it. In an understated song (`<work>/story.md` gives the song's emotion) a hold of 5–8 s on small acting is the
    design, not a dull shot: report small acting too quick or too small to read, which looks like a hiccup, a face out
    of view as someone reacts, and cuts or events that crowd the quiet.
