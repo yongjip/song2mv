@@ -12,10 +12,10 @@
     "test:assets": "node test-assets.mjs && node test-interactions.mjs && node test-figures.mjs && node test-profiles.mjs && node test-puppets.mjs && node test-puppet-motion.mjs && node test-face-anchors.mjs && node test-skeleton.mjs"
   },
   "dependencies": {
-    "@remotion/cli": "4.0.540",
+    "@remotion/cli": "4.0.547",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "remotion": "4.0.540"
+    "remotion": "4.0.547"
   },
   "devDependencies": {
     "@types/react": "19.3.0",
