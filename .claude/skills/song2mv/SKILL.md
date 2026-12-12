@@ -1136,9 +1136,9 @@ Measure the final render’s elapsed time as it runs and save it in the [deliver
 Iterate on drafts:
 
 ```bash
-song2mv render <work>/mv.json --template <work>/video --from A --to B --draft
-song2mv check <work>/renders/<name>-16x9-A-B-draft.mp4 --song <work>/mv.json --from A --to B --src "<work>/video/src/scenes/**/*.tsx" --json > <work>/check.json
-song2mv sheet <work>/renders/<name>-16x9-A-B-draft.mp4 --cuts <work>/check.json
+song2mv render <work>/mv.json --template <work>/video --from A --to B --draft --json
+song2mv check <video> --song <work>/mv.json --src "<work>/video/src/scenes/**/*.tsx" --json > <work>/check.json
+song2mv sheet <video> --cuts <work>/check.json
 ```
 
 A draft is the video at 10 fps and half size (960×540), enough for `check`, which measures 10 frames a second at
@@ -1170,8 +1170,9 @@ wholly off the frame says nothing. The time is the first frame the render met, w
 21 of the 33 high-severity findings blind reviewers made in three Sonnet videos were a face covered or cut, and 4
 more text cut; the check misses what nobody marked, such as a prop over a mouth. Fix each and render again until
 none is left, or tell the reviewers why it looks right (a figure walking in is cut for a moment).
-Take the video's path from `outputs` in `render --json` instead of building it (the file name starts with the
-work folder's name, or `--name`). `--src` should cover the video's scene files only: keep review helpers such as
+Use the path in `render --json`'s `outputs` for `<video>`. Both commands read the start time from its name.
+For a renamed clip, give `check` its original `--from`. A clip starting at 36.6 s had no measurable lines
+when checked from zero. At the correct start it had three. `--src` should cover only scene files. Keep
 contact sheets outside `src/scenes/`. Fix every FAIL, re-measure, and say which numbers moved. Checks under `skipped`
 did not run on this stretch; they did not pass. If a FAIL is the ruler's fault (a deliberately still, quiet
 intro line), copy the goals file, add the line id to `motion.quiet_allow`, pass `--goals` and tell the user why —
@@ -1183,7 +1184,7 @@ In a pixel scene a whole-pixel camera step (`pixel.cameraAt`) can count as a cut
 
 **Look at what you rendered.** `song2mv sheet` tiles the video's own frames into a PNG, captions, title and strips
 included, each labelled with its song time and the line sung then (or the section between lines). With `--cuts` it
-takes a frame 0.3 s into each shot from the saved check result, whose `--from` and `--song` it reuses; `--every S`
+reuses the saved check's start and song. It samples 0.3 s into each shot or midway through shorter shots. `--every S`
 takes one from the middle of every S seconds, `--times` the song times you list, `--lines` one in the last word of
 each line id you list, and `--crop X,Y,W,H` zooms into one region as `Contact`'s `crop` does. A long sheet goes on
 more pages, all listed in `outputs` (`--json`): look at every page. No number catches two lyric lines on screen at

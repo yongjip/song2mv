@@ -75,7 +75,7 @@ problem.
 
 ```bash
 song2mv render <work>/mv.json --template <work>/video-<section> --from A --to B --draft --name <section> --json
-song2mv check <video> --song <work>/mv.json --from A --to B --src "<work>/video-<section>/src/scenes/**/*.tsx" --json > <work>/check-<section>.json
+song2mv check <video> --song <work>/mv.json --to B --src "<work>/video-<section>/src/scenes/**/*.tsx" --json > <work>/check-<section>.json
 song2mv sheet <video> --cuts <work>/check-<section>.json
 song2mv sheet <video> --song <work>/mv.json --lines <your lyric map ids, comma separated> --out <work>/renders/<section>-lines.png
 song2mv render <work>/mv.json --template <work>/video-<section> --from A --to B --aspect 9x16 --draft --name <section> --json

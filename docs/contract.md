@@ -27,6 +27,10 @@ an error.
 | `diff` | `before`, `after`, `song` (`null` without one), `from`, `to` (the song times of the videos' first frame and their end), `frames` (the number compared), `faint` (frames with a changed pixel that were left out, see below), `stretches` (see below), `outputs` (the sheet's pages; none when nothing changed), `warnings` |
 | `render` | `template`, `outputs`, `seconds`, `warnings` (for a video, also each warning the kit printed, `arm: WHO: FAULT at T s`, `face: WHO: …`, `text: WHAT: …`, `limb: …`, `contact: …`, `proportions: …` and `storyboard: …` lines, once each as first seen; a fault's number, `by N px` or `by N %`, may differ from frame to frame and is not part of what is said once) |
 
+`check` and `sheet` use the explicit `--from` first, then the saved check's `from` for `sheet --cuts`,
+then the start in a render name (`NAME-ASPECT-FROM-TO.mp4`, including `end` and drafts), then zero.
+The filename's end does not trim a video. Use `check --to` for an earlier measurement cutoff.
+
 `check` results: `value` is the measured number and `goal` is `{"min": x}` or `{"max": x}`. Per-line checks
 (`motion.min`, `motion.max`, `coverage.min`) count the failing lines in `value` (goal `{"max": 0}`) and list them in
 `lines` as `{id, value, goal, from, to, cuts, msg}`, each with where it failed: `from` and `to` are the stretch

@@ -34,6 +34,7 @@ import numpy as np
 
 from ..contract import load_mv, stamp
 from ..errors import Song2mvError
+from . import start_in_name
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_GOALS = os.path.join(HERE, "goals.json")
@@ -427,8 +428,10 @@ def print_report(v: Video, results: dict, skipped: dict, warnings: list[str], pa
     print(f"\n{passed}/{len(results)} passed (song time {v.t0:g}–{v.t_end:.1f} s)")
 
 
-def score(mp4: str, song_path: str, goals_path: str | None = None, t0: float = 0.0, t1: float | None = None,
+def score(mp4: str, song_path: str, goals_path: str | None = None, t0: float | None = None, t1: float | None = None,
           src_glob: str | None = None, quiet: bool = False, report: bool = True) -> dict:
+    if t0 is None:
+        t0 = start_in_name(mp4) or 0.0
     if t0 < 0 or (t1 is not None and t1 <= t0):
         raise Song2mvError(f"--from must be zero or more and --to after it (got --from {t0:g}, --to {t1})")
     goals = load_goals(goals_path)
@@ -468,7 +471,7 @@ def main() -> None:
     ap.add_argument("mp4")
     ap.add_argument("--song", required=True, help="the mv.json the video was rendered from")
     ap.add_argument("--goals", default=None)
-    ap.add_argument("--from", dest="t0", type=float, default=0.0)
+    ap.add_argument("--from", dest="t0", type=float)
     ap.add_argument("--to", dest="t1", type=float, default=None)
     ap.add_argument("--src", default=None)
     ap.add_argument("--quiet", action="store_true")

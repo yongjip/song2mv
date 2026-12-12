@@ -21,8 +21,9 @@ import numpy as np
 
 from ..contract import load_mv, stamp
 from ..errors import Song2mvError
+from . import start_in_name
 from .score import CUT_CORR, CUT_DIFF
-from .sheet import JOBS, grab, layout, page, probe, start_in_name, write_png
+from .sheet import JOBS, grab, layout, page, probe, write_png
 
 LONG_SIDE, PIXEL, MIN_CHANGE, MERGE = 480, 24, 0.0002, 0.15
 CHUNK = 64

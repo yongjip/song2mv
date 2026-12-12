@@ -270,7 +270,8 @@ def build_parser() -> argparse.ArgumentParser:
     c = sub.add_parser("check", help="[experimental] measure a rendered video per sung line")
     c.add_argument("video")
     c.add_argument("--song", required=True, help="the mv.json the video was rendered from")
-    c.add_argument("--from", dest="start", type=float, default=0.0, help="song time of the video's first frame")
+    start_help = "song time of the video's first frame (default: the start in a render name, NAME-ASPECT-FROM-TO.mp4, else 0)"
+    c.add_argument("--from", dest="start", type=float, help=start_help)
     c.add_argument("--to", dest="end", type=float, default=None, help="song time of the video's end (default: from + video length)")
     c.add_argument("--goals", help="goals file; it only needs the values it changes (default: the bundled starting point)")
     c.add_argument("--src", help='glob of scene sources to check font sizes in, e.g. "video/src/scenes/**/*.tsx"')
@@ -286,10 +287,9 @@ def build_parser() -> argparse.ArgumentParser:
     pick.add_argument("--times", type=_times, metavar="T,T,…", help="frames at these song times, e.g. 12,33.1,47.5")
     pick.add_argument("--lines", type=_ids, metavar="ID,ID,…", help="a frame in the last word of each of these lines "
                       "(their middle without word times), e.g. v1-03,ch1-02 (needs --song)")
-    pick.add_argument("--cuts", metavar="CHECK_JSON", help="a frame 0.3 s into each shot: the start and the cuts of a "
-                      "saved `song2mv check --json` result, whose from and song are then the defaults")
-    h.add_argument("--from", dest="start", type=float, help="song time of the video's first frame (default: the start "
-                   "in a stretch's name as render writes it, NAME-ASPECT-FROM-TO.mp4, else 0)")
+    pick.add_argument("--cuts", metavar="CHECK_JSON", help="a frame 0.3 s into each shot or midway through shorter shots. "
+                      "A saved `song2mv check --json` result supplies the cuts, start and song")
+    h.add_argument("--from", dest="start", type=float, help=start_help)
     h.add_argument("--cols", type=_cols, help="frames per row (default 4, 6 for a 9:16 video)")
     h.add_argument("--crop", type=_crop, metavar="X,Y,W,H", help="show only this region of each frame, in the video's "
                    "pixels, scaled to the frame's width on the sheet (--cols sets the zoom; each label shows it)")

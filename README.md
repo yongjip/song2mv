@@ -115,8 +115,9 @@ which about 1.2 GB downloads on first use. Tested on macOS (Apple silicon) and L
 ```bash
 song2mv sync song.mp3 --lyrics lyrics.txt --language en --title "My Song"   # → song2mv-work/song/
 song2mv render song2mv-work/song/mv.json --from 60 --to 75 --aspect both
-song2mv check song2mv-work/song/renders/song-16x9-60-75.mp4 --song song2mv-work/song/mv.json --from 60 --to 75
-song2mv sheet song2mv-work/song/renders/song-16x9-60-75.mp4 --song song2mv-work/song/mv.json --from 60 --every 1
+video=song2mv-work/song/renders/song-16x9-60-75.mp4
+song2mv check "$video" --song song2mv-work/song/mv.json --json > song2mv-work/song/check.json
+song2mv sheet "$video" --cuts song2mv-work/song/check.json
 ```
 
 The work folder is relative to where you run it: run it outside your code repositories, or pass `--out`. If the
@@ -272,8 +273,10 @@ song2mv check video.mp4 --song mv.json [--from 92 --to 102] [--goals my-goals.js
 | `cuts.rhythm.<section>` / `cuts.max_gap` | uneven cut intervals inside verses; no long stretch without a cut |
 | `text.min_font` | no `fontSize`, or `size` on the kit's text (`Slam`, `Quiet`, `Captions`, comic `Balloon`, `Caption`, `Sfx`), under 36 px in scene sources (with `--src`) |
 
-`--from` is the song time of the video's first frame; the measured stretch ends with the video unless `--to` ends it
-earlier. Checks that cannot run on a stretch (no repeated section in it, too few cuts) are listed as skipped, not
+`check` and `sheet` read the first frame's song time from a render name such as `song-9x16-49.72-72.2.mp4`
+(49.72 seconds). Other names start at zero. Set `--from` to override either value, including `--from 0`.
+The check ends with the video or song, whichever ends first. Use `--to` to stop earlier.
+Checks that cannot run on a stretch (no repeated section in it, too few cuts) are listed as skipped, not
 passed. It works on any mp4 that follows the song's timing, not only on song2mv renders. A failing line says where:
 the stretch measured, the cuts in it, and its still or empty part, or for a frantic line its biggest frame change and
 its motion without the cuts (without a cut: whether the whole frame changes, as under a camera drift over fine detail).
@@ -290,16 +293,15 @@ song2mv sheet video.mp4 --song mv.json --every 3                  # a frame from
 song2mv sheet video.mp4 --song mv.json --from 92 --times 93.1,97.6   # frames at these song times
 song2mv sheet video.mp4 --song mv.json --lines v1-03,ch1-02       # a frame in the last word of each line
 song2mv check video.mp4 --song mv.json --json > check.json
-song2mv sheet video.mp4 --cuts check.json                         # a frame 0.3 s into each shot
+song2mv sheet video.mp4 --cuts check.json                         # one frame per shot
 song2mv sheet video.mp4 --every 2 --crop 700,380,312,400 --cols 3 # one region, zoomed
 ```
 
 A contact sheet of the video as rendered, captions, title and strips included: a way to review a video without
 watching it. Each tile is the frame on screen at its song time, labelled with that time and, with `--song`, the id of
-the line sung then (or of the section between lines). `--from` is the song time of the video's first frame, as for
-`check`; without it, a stretch keeps the start in the name `render` gave it (`song-9x16-49.72-72.2.mp4` starts at
-49.72). `--cuts` reads the start and the cuts of a saved `check --json` result and also takes its `--from` and
-`--song`. `--lines ID,ID` takes a frame in the last word of each line named, halfway from the word's start to the
+the line sung then (or of the section between lines). `--cuts` uses the saved check's start time and song by
+default. It samples 0.3 seconds into each shot, or halfway through shots lasting 0.3 seconds or less.
+`--lines ID,ID` takes a frame in the last word of each line named, halfway from the word's start to the
 line's end in `--song` (the line's middle without word times).
 `--crop X,Y,W,H` shows one region of each frame, in the video's pixels, scaled to the tile width (`--cols`
 sets the zoom; the label shows it). The sheet is a PNG 1920 px wide, `video-sheet.png` next to `video.mp4` unless

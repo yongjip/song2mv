@@ -4,6 +4,10 @@ All notable changes are listed here. song2mv is alpha (0.x): see docs/contract.m
 
 ## Unreleased
 
+### Fixed
+- `check` now reads the same start time as `sheet` from render filenames. Pass `--from 0` to force zero.
+  `sheet --cuts` samples the middle of shots lasting 0.3 seconds or less so it stays within the shot.
+
 ### Added
 - The skill, from a second 3D video (87 cuts, Blender): in 3D, fix the structure before the style, a rule its user
   made for every 3D video. A floor plan of each place that never moves (the story's magic shows through light, props

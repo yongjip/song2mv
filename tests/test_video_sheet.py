@@ -103,10 +103,8 @@ def test_a_time_just_after_the_last_frame_shows_it_and_one_outside_the_video_is_
         assert "outside the video" in err["message"] and "--from" in err["hint"]
 
 
-def test_cuts_come_from_a_saved_check_result_with_its_from_and_song(tmp_path):
-    from song2mv.check.score import score
-
-    mp4 = tmp_path / "v.mp4"  # song time 92–98 moves, 98–104 holds one colour: one cut at 98
+def test_cuts_come_from_a_saved_check_result_with_its_from_and_song(tmp_path, capsys):
+    mp4 = tmp_path / "v-16x9-92-104-draft.mp4"  # song time 92–98 moves, 98–104 holds one colour: one cut at 98
     subprocess.run(["ffmpeg", "-v", "error", "-y",
                     "-f", "lavfi", "-i", "testsrc2=size=320x180:rate=10:duration=6",
                     "-f", "lavfi", "-i", "color=c=gray:size=320x180:rate=10:duration=6",
@@ -117,12 +115,36 @@ def test_cuts_come_from_a_saved_check_result_with_its_from_and_song(tmp_path):
     mv = tmp_path / "mv.json"
     mv.write_text(json.dumps(song), encoding="utf-8")
     check = tmp_path / "check.json"
-    check.write_text(json.dumps(score(str(mp4), str(mv), t0=92.0, quiet=True, report=False)), encoding="utf-8")
+    assert main(["check", str(mp4), "--song", str(mv), "--json"]) == 1  # frozen second line
+    check.write_text(capsys.readouterr().out, encoding="utf-8")
+    result = json.loads(check.read_text())
+    assert (result["from"], result["to"], result["cuts"]) == (92, 104, [98.0])
+    mp4 = mp4.rename(tmp_path / "v.mp4")
     res = quiet(video=str(mp4), cuts=str(check))
-    assert json.loads(check.read_text())["cuts"] == [98.0]
     assert res["from"] == 92.0 and res["times"] == [92.3, 98.3] and res["song"] == os.path.abspath(mv)
     assert [sung_at(song, t) for t in res["times"]] == ["v1", "ch1-01"]
     assert list(res["outputs"]) == ["v-sheet.png"]
+
+
+def test_check_explicit_zero_overrides_the_render_name(tmp_path, capsys):
+    video = numbered(tmp_path, 10, 60, "v-9x16-6.25-end.mp4")
+    mv = tmp_path / "mv.json"
+    mv.write_text(json.dumps(SONG), encoding="utf-8")
+    for args, start, line in [([], 6.25, "ch1-01"), (["--from", "0"], 0, "v1-01")]:
+        assert main(["check", str(video), "--song", str(mv), *args, "--json"]) in (0, 1)
+        result = json.loads(capsys.readouterr().out)
+        assert result["from"] == start
+        assert [r["id"] for r in result["per_line"]] == [line]
+
+
+@pytest.mark.parametrize("frames, limits", [(20, {}), (30, {"to": 8})])
+def test_cuts_keep_a_frame_inside_short_opening_and_closing_shots(tmp_path, frames, limits):
+    video = numbered(tmp_path, 10, frames, "v-16x9-6-end.mp4")
+    check = tmp_path / "check.json"
+    check.write_text(json.dumps({"command": "check", "from": 6, "cuts": [6.2, 7.9], **limits}), encoding="utf-8")
+    result = quiet(video=str(video), cuts=str(check))
+    assert result["times"] == [6.1, 6.5, 7.95]
+    assert shown(tmp_path / "v-16x9-6-end-sheet.png", video, 3) == [1, 5, 19]
 
 
 def test_lines_take_a_frame_in_the_last_word_of_each_line_named(tmp_path):

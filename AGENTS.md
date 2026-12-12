@@ -10,6 +10,14 @@ carries the skill and this file in its package folder `song2mv/guide/`; `song2mv
 So what makes a video good is written down here, in the skill, in this file and in the kit: not kept in one agent's
 memory or in notes outside the repository, where it helps nobody else.
 
+## Start with one result
+
+Use the latest request and the user's preferred example to state the outcome and what must stay intact.
+Trace one real input to the output the user sees. Compare the simplest fix with a different approach,
+including removing a step. Keep each fact in one place. Prove the smallest useful change end to end
+before expanding it. Report the result, evidence and remaining uncertainty. Ask only about choices that
+change the outcome. For video work, follow the moving proof in the skill.
+
 ## Using song2mv for a user
 
 Experimental character starters are documented in the template's `PUPPETS.md`, `FIGURES.md` and `VIEWS.md` (a 3D
@@ -80,7 +88,8 @@ their verdict on the hero's design sheet and the storyboard before builders star
    anything generic you drew as a pull request (`CONTRIBUTING.md`), and what the video taught (what the user found
    dull, what fixed it) as a change to the skill. Remotion is not MIT — tell company users about its
    license before they rely on it.
-6. **Check after every render.** `song2mv check VIDEO --song WORK/mv.json --from A --to B --json`. Fix FAILs and
+6. **Check after every render.** `song2mv check VIDEO --song WORK/mv.json --json`. A render name supplies the
+   start time. For a renamed clip, give `--from A`. Fix FAILs and
    say which numbers moved. The default goals are a starting point; if one is wrong for this song, copy the goals
    file, change it and tell the user why. Then look at the video: save that result and run
    `song2mv sheet VIDEO --cuts CHECK_JSON` for a PNG with a frame of every shot as rendered, captions included, each

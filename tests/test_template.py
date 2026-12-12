@@ -32,7 +32,7 @@ def test_check_measures_a_draft_on_as_many_frames_as_its_full_render(tmp_path, t
         subprocess.run(["node", "render.mjs", os.path.join("src", "sample-song.json"), "--from", "0", "--to", to,
                         "--out", str(tmp_path), "--manifest", str(manifest), *extra],
                        cwd=BUNDLED, check=True, capture_output=True)
-    full, draft = manifest.read_text(encoding="utf-8").split()
+    full, draft = manifest.read_text(encoding="utf-8").splitlines()
     assert draft.endswith("-draft.mp4") and probe_size(draft) == (960, 540)
     assert len(decode_gray(draft, 64, 36)) == len(decode_gray(full, 64, 36)) == -(-round(float(to) * 30) // 3)
 
@@ -59,7 +59,7 @@ def test_the_rendered_audio_starts_with_the_picture(tmp_path):
     subprocess.run(["node", "render.mjs", os.path.join("src", "sample-song.json"), "--audio", str(wav), "--from", "0",
                     "--to", "3", "--out", str(tmp_path), "--manifest", str(manifest)],
                    cwd=BUNDLED, check=True, capture_output=True)
-    mp4 = manifest.read_text(encoding="utf-8").split()[0]
+    mp4 = manifest.read_text(encoding="utf-8").splitlines()[0]
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", mp4, "-ac", "1", "-ar", str(sr), "-f", "s16le", "-"],
                          check=True, capture_output=True).stdout
     y = np.frombuffer(raw, dtype="<i2").astype(float)
@@ -88,7 +88,7 @@ def test_a_video_rendered_in_chunks_matches_one_rendered_in_one_piece(tmp_path):
         subprocess.run(["node", "render.mjs", os.path.join("src", "sample-song.json"), "--audio", str(wav), "--from", "0",
                         "--to", "3", "--out", str(tmp_path / chunk), "--manifest", str(manifest)],
                        cwd=BUNDLED, check=True, capture_output=True, env={**os.environ, "SONG2MV_CHUNK": chunk})
-        made[chunk] = manifest.read_text(encoding="utf-8").split()[0]
+        made[chunk] = manifest.read_text(encoding="utf-8").splitlines()[0]
     one, chunks = every_frame(made["0"]), every_frame(made["40"])
     assert len(one) == len(chunks) == 90
     assert np.abs(one - chunks).mean(axis=(1, 2)).max() < 2  # encoded apart, so close rather than equal
@@ -210,7 +210,7 @@ def test_max_mb_encodes_a_finished_video_again_to_fit_and_keeps_its_sound(tmp_pa
     r = subprocess.run(["node", "render.mjs", os.path.join("src", "sample-song.json"), "--audio", str(wav), "--from", "0",
                         "--to", "3", "--out", str(tmp_path), "--manifest", str(manifest), "--max-mb", "0.2"],
                        cwd=BUNDLED, check=True, capture_output=True, text=True)
-    mp4 = manifest.read_text(encoding="utf-8").split()[0]
+    mp4 = manifest.read_text(encoding="utf-8").splitlines()[0]
     streams = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type", "-of", "csv=p=0", mp4],
                              check=True, capture_output=True, text=True).stdout.replace(",", "").split()
     assert "encoded again" in r.stderr and os.path.getsize(mp4) <= 200_000 and streams == ["video", "audio"]
@@ -394,7 +394,7 @@ def test_footage_shows_the_frame_of_its_song_time_in_a_render_and_a_draft(tmp_pa
         subprocess.run(["node", "render.mjs", os.path.join("src", "footage.json"), "--from", "0.5", "--to", "4",
                         "--out", str(tmp_path), "--manifest", str(manifest), *extra],
                        cwd=template, check=True, capture_output=True)
-    full, draft = (_read_bars(mp4) for mp4 in manifest.read_text(encoding="utf-8").split())
+    full, draft = (_read_bars(mp4) for mp4 in manifest.read_text(encoding="utf-8").splitlines())
     # song time 0.5 + i / 30 up to 3.5 s, where the fade-out starts: the first frame held before it, the last after it
     assert full[:90] == [min(max(15 + i, 31), 90) - 31 for i in range(90)]
     # a draft (10 fps) shows the full render's frame at the same song time
